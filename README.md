@@ -58,7 +58,7 @@ s03 / s04 / s08 / s14 / s19 / s20 —— 正确条文未进融合后 Top-5
 | 检索（三路 + RRF） | 0.3 s |
 | judge 判定 | 1.6 s |
 | 生成 | 2.6 s |
-| **预热后单轮合计** | **约 4.5 s** |
+| **预热后单轮合计** | **约 4.6 s**（多次运行 4.5–4.6 s；分项为各阶段单独计时，合计为端到端实测） |
 | 冷启动首轮（含模型 / 索引加载） | 约 9 s |
 
 ---
@@ -149,8 +149,10 @@ python -c "from embedding_search import embed_documents, save_embeddings; save_e
 ```env
 DEEPSEEK_API_KEY=sk-xxxxxxxx
 DEEPSEEK_URL=https://api.deepseek.com
-DEEPSEEK_NAME=deepseek-chat
+DEEPSEEK_NAME=deepseek-v4-pro
 ```
+
+> 模型名说明：`deepseek-chat` / `deepseek-reasoner` 已于 2026-07-24 退役，不再是有效目标。本项目全部实测数据由 `deepseek-v4-pro` 跑出，示例与之保持一致；若换用更便宜的 `deepseek-flash`（DeepSeek-V4.1-Flash），无需改代码——`src/llm.py` 已统一关闭思考模式（`extra_body={"thinking": {"type": "disabled"}}`）。
 
 ### 5. 启动
 
@@ -259,7 +261,7 @@ docker run -p 7860:7860 -e DEEPSEEK_API_KEY=... -e DEEPSEEK_URL=... -e DEEPSEEK_
 - **口语题召回**：40 条正例中 6 条未召回，全部是「无术语的纯口语」（如「被骗了钱怎么追回来」），关键词与语义两路都没抓住。
 - **部分口语题存在相邻条文双解**：同一个争议点可能对应多条相近条文（如实际违约 577 与预期违约 578），两路检索都可能被表面相似的那条顶到前面——相关但不准的条文挤掉准的条文，是口语召回剩余错误的主要形态。评测集标注时已剔除双解题。
 - **会话不落库**：历史存在进程内存、单实例，重启即清空；多实例部署需换 Redis。
-- **串行链路**：judge 与 generate 串行，单轮约 4.5 s，尚未做并行或缓存。
+- **串行链路**：judge 与 generate 串行，单轮约 4.6 s，尚未做并行或缓存。
 
 ---
 
