@@ -7,10 +7,10 @@ from fastapi.responses import RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from config import BASE_DIR
-from llm import ask, query_judge, get_search_result, ask_stream
+from llm import ask, query_judge, ask_stream, get_search_wide, rerank_by_order
 from contextlib import asynccontextmanager
 from rrf_search import rrf_search
-from session import get_session, save_turn, rewrite_query
+from session import get_session, save_turn, rewrite_queries
 
 
 
@@ -41,18 +41,20 @@ def sse(event: dict) -> str:
 async def ask_stream_route(req: AskRequest):
     t0 = time.time()
     history, sid = get_session(req.session_id)
-    q = rewrite_query(req.query, history)
-    
-    context = get_search_result(q)
+    qs = rewrite_queries(req.query, history)       # 第一项是原句，其余是扩写
+    q_ask = qs[-1] if history else req.query        # 判定与生成：单轮用原句，多轮用补全句（末项）
+
+    ctx_all, _hits = get_search_wide(req.query, qs)   # 宽召回 15 条，给 judge 排序留空间
     t1 = time.time()
-    judge = query_judge(q, context)
+    judge = query_judge(q_ask, ctx_all)
+    context = rerank_by_order(ctx_all, judge.get("order"))   # judge 排序 → 取前 5 交生成
     t2 = time.time()
 
     async def event_gen():
         yield sse({'type': 'session', 'session_id': sid})
         answer_text = ''
         ttfb = None
-        async for event in ask_stream(q, context, judge):
+        async for event in ask_stream(q_ask, context, judge):
             t = event.get('type')
             if t == 'delta':
                 answer_text += event['text']
@@ -73,11 +75,16 @@ async def ask_stream_route(req: AskRequest):
 @app.post("/ask")
 def ask_route(req: AskRequest):
     t0 = time.time()
-    context = get_search_result(req.query)
+    history, sid = get_session(req.session_id)    # 与 /ask/stream 一致：不带 id 就新建
+    qs = rewrite_queries(req.query, history)  # 与 /ask/stream 对齐：单轮也做多路改写
+    q_ask = qs[-1] if history else req.query
+    ctx_all, _hits = get_search_wide(req.query, qs)   # 与 /ask/stream 一致：宽召回 + judge 排序
     t1 = time.time()
-    judge = query_judge(req.query, context)
+    judge = query_judge(q_ask, ctx_all)
+    context = rerank_by_order(ctx_all, judge.get("order"))
     t2 = time.time()
-    result = ask(req.query, context, judge)
+    result = ask(q_ask, context, judge)
     t3 = time.time()
-    print(f"检索 {t1 - t0:.2f}s | judge {t2 - t1:.2f}s | generate {t3 - t2:.2f}s")
-    return {"query": req.query, **result}
+    save_turn(sid, req.query, result.get("answer") or f"（条文中无依据）{result.get('reason', '')}")
+    print(f"改写+检索 {t1 - t0:.2f}s | judge {t2 - t1:.2f}s | generate {t3 - t2:.2f}s")
+    return {"query": req.query, "rewritten": qs[1:], "session_id": sid, **result}

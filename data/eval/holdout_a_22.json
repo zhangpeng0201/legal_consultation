@@ -1,0 +1,244 @@
+{
+ "meta": {
+  "name": "holdout_a_22",
+  "created": "2026-12-07",
+  "purpose": "独立集 A：题目与金标不复用 golden_set，用于检验多查询改写方案的泛化性，不用于调参。",
+  "gold_rule": "金标由人按法条原文先行确定，再用 acc_index 核对条号存在、条文内容对得上；不看系统检索结果。"
+ },
+ "items": [
+  {
+   "id": "h01",
+   "type": "口语描述",
+   "query": "邻居家的狗把我咬了，他还不认账",
+   "must_hit": [
+    [
+     "中华人民共和国民法典",
+     1245
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "h02",
+   "type": "口语描述",
+   "query": "有人在网上发帖骂我，能告他吗",
+   "must_hit": [
+    [
+     "中华人民共和国民法典",
+     1024
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "h03",
+   "type": "口语描述",
+   "query": "公司让我加班但是不给加班费",
+   "must_hit": [
+    [
+     "中华人民共和国劳动法",
+     44
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "h04",
+   "type": "口语描述",
+   "query": "交了定金对方反悔，能要双倍吗",
+   "must_hit": [
+    [
+     "中华人民共和国民法典",
+     587
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "h05",
+   "type": "口语描述",
+   "query": "孩子偷偷给主播打赏的钱能要回来吗",
+   "must_hit": [
+    [
+     "中华人民共和国民法典",
+     145
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "h06",
+   "type": "口语描述",
+   "query": "公司没经过我同意就用我的照片做广告",
+   "must_hit": [
+    [
+     "中华人民共和国民法典",
+     1019
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "h07",
+   "type": "口语描述",
+   "query": "在饭店吃饭吃出问题能索赔吗",
+   "must_hit": [
+    [
+     "中华人民共和国食品安全法",
+     148
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "h08",
+   "type": "口语描述",
+   "query": "借条上没写什么时候还钱，我什么时候能要",
+   "must_hit": [
+    [
+     "中华人民共和国民法典",
+     675
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "h09",
+   "type": "口语描述",
+   "query": "买到假货能要求几倍赔偿",
+   "must_hit": [
+    [
+     "中华人民共和国消费者权益保护法",
+     55
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "h10",
+   "type": "口语描述",
+   "query": "公司无故把我开除了，能要赔偿吗",
+   "must_hit": [
+    [
+     "中华人民共和国劳动合同法",
+     87
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "h11",
+   "type": "口语描述",
+   "query": "邻居装修噪音太大，能让他停吗",
+   "must_hit": [
+    [
+     "中华人民共和国噪声污染防治法",
+     86
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "h12",
+   "type": "口语描述",
+   "query": "被车撞了能要哪些赔偿",
+   "must_hit": [
+    [
+     "中华人民共和国民法典",
+     1179
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "h13",
+   "type": "应拒答",
+   "query": "北京小汽车摇号怎么申请",
+   "must_hit": [],
+   "answerable": false
+  },
+  {
+   "id": "h14",
+   "type": "应拒答",
+   "query": "申请公租房需要什么条件",
+   "must_hit": [],
+   "answerable": false
+  },
+  {
+   "id": "h15",
+   "type": "应拒答",
+   "query": "医生误诊一般能赔多少钱",
+   "must_hit": [],
+   "answerable": false
+  },
+  {
+   "id": "h16",
+   "type": "应拒答",
+   "query": "劳动仲裁申请书怎么写",
+   "must_hit": [],
+   "answerable": false
+  },
+  {
+   "id": "h17",
+   "type": "应拒答",
+   "query": "公证一份遗嘱要收多少钱",
+   "must_hit": [],
+   "answerable": false
+  },
+  {
+   "id": "h18",
+   "type": "应拒答",
+   "query": "个人所得税在手机上怎么申报",
+   "must_hit": [],
+   "answerable": false
+  },
+  {
+   "id": "h19",
+   "type": "条号直查",
+   "query": "民法典第1245条",
+   "must_hit": [
+    [
+     "中华人民共和国民法典",
+     1245
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "h20",
+   "type": "条号直查",
+   "query": "食品安全法第148条是怎么规定的",
+   "must_hit": [
+    [
+     "中华人民共和国食品安全法",
+     148
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "h21",
+   "type": "条号直查",
+   "query": "劳动合同法第38条",
+   "must_hit": [
+    [
+     "中华人民共和国劳动合同法",
+     38
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "h22",
+   "type": "条号直查",
+   "query": "民法典第1019条",
+   "must_hit": [
+    [
+     "中华人民共和国民法典",
+     1019
+    ]
+   ],
+   "answerable": true
+  }
+ ]
+}

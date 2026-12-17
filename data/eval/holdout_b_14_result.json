@@ -1,0 +1,164 @@
+[
+ {
+  "id": "b01",
+  "type": "口语描述",
+  "queries": [
+   "离婚了孩子归谁抚养",
+   "离婚后子女抚养权归属"
+  ],
+  "pool_rank": 1,
+  "in_top5": true,
+  "answerable": true
+ },
+ {
+  "id": "b02",
+  "type": "口语描述",
+  "queries": [
+   "被人逼着写的遗嘱还有效吗",
+   "受胁迫所立的遗嘱无效",
+   "被人逼着写的遗嘱有效吗"
+  ],
+  "pool_rank": 1,
+  "in_top5": true,
+  "answerable": true
+ },
+ {
+  "id": "b03",
+  "type": "口语描述",
+  "queries": [
+   "公司破产了欠我的工资还能先拿到吗",
+   "职工工资在破产财产中优先受偿",
+   "公司破产欠工资先拿到"
+  ],
+  "pool_rank": 2,
+  "in_top5": true,
+  "answerable": true
+ },
+ {
+  "id": "b04",
+  "type": "口语描述",
+  "queries": [
+   "买的房子开发商一直不交房，能退吗",
+   "开发商逾期交付房屋买受人解除合同",
+   "房子开发商一直不交房能退吗"
+  ],
+  "pool_rank": null,
+  "in_top5": false,
+  "answerable": false
+ },
+ {
+  "id": "b05",
+  "type": "口语描述",
+  "queries": [
+   "借钱给朋友，钱转过去合同才算成立吗",
+   "自然人之间的借款合同自贷款人提供借款时成立",
+   "借钱给朋友钱转过去合同成立"
+  ],
+  "pool_rank": 1,
+  "in_top5": true,
+  "answerable": true
+ },
+ {
+  "id": "b06",
+  "type": "口语描述",
+  "queries": [
+   "网购的东西快递路上丢了谁负责",
+   "买卖合同的标的物毁损灭失风险承担",
+   "网购快递路上丢了谁负责"
+  ],
+  "pool_rank": 15,
+  "in_top5": true,
+  "answerable": true
+ },
+ {
+  "id": "b07",
+  "type": "口语描述",
+  "queries": [
+   "孩子在幼儿园摔伤了，园里管不管",
+   "幼儿园对无民事行为能力人未尽到管理职责的侵权责任",
+   "孩子在幼儿园摔伤园里管不管"
+  ],
+  "pool_rank": 15,
+  "in_top5": true,
+  "answerable": true
+ },
+ {
+  "id": "b08",
+  "type": "口语描述",
+  "queries": [
+   "公司天天让我们加班到半夜",
+   "用人单位安排加班延长工作时间",
+   "公司天天加班到半夜"
+  ],
+  "pool_rank": 5,
+  "in_top5": true,
+  "answerable": true
+ },
+ {
+  "id": "b09",
+  "type": "应拒答",
+  "queries": [
+   "驾驶证到期了怎么换证",
+   "机动车驾驶证期满换证申请条件",
+   "驾驶证到期换证"
+  ],
+  "pool_rank": null,
+  "in_top5": null,
+  "answerable": false
+ },
+ {
+  "id": "b10",
+  "type": "应拒答",
+  "queries": [
+   "打官司要交多少诉讼费",
+   "案件受理费交纳标准",
+   "打官司诉讼费"
+  ],
+  "pool_rank": null,
+  "in_top5": null,
+  "answerable": false
+ },
+ {
+  "id": "b11",
+  "type": "应拒答",
+  "queries": [
+   "怎么查自己的社保缴费记录",
+   "社保缴费记录查询"
+  ],
+  "pool_rank": null,
+  "in_top5": null,
+  "answerable": true
+ },
+ {
+  "id": "b12",
+  "type": "应拒答",
+  "queries": [
+   "公司年会抽奖中的奖要交个税吗",
+   "偶然所得个人所得税",
+   "公司年会抽奖中的奖交个税"
+  ],
+  "pool_rank": null,
+  "in_top5": null,
+  "answerable": true
+ },
+ {
+  "id": "b13",
+  "type": "条号直查",
+  "queries": [
+   "民法典第1084条"
+  ],
+  "pool_rank": 1,
+  "in_top5": true,
+  "answerable": true
+ },
+ {
+  "id": "b14",
+  "type": "条号直查",
+  "queries": [
+   "企业破产法第113条"
+  ],
+  "pool_rank": 1,
+  "in_top5": true,
+  "answerable": true
+ }
+]

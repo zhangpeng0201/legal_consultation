@@ -1,0 +1,158 @@
+{
+ "meta": {
+  "name": "holdout_b_14",
+  "created": "2026-12-07",
+  "purpose": "独立集 B：题目与金标不复用 golden_set，用于检验多查询改写方案的泛化性，不用于调参。",
+  "gold_rule": "金标先按法条原文人工确定，再用 acc_index 核对条号与条文内容；不看系统检索结果。"
+ },
+ "items": [
+  {
+   "id": "b01",
+   "type": "口语描述",
+   "query": "离婚了孩子归谁抚养",
+   "must_hit": [
+    [
+     "中华人民共和国民法典",
+     1084
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "b02",
+   "type": "口语描述",
+   "query": "被人逼着写的遗嘱还有效吗",
+   "must_hit": [
+    [
+     "中华人民共和国民法典",
+     1143
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "b03",
+   "type": "口语描述",
+   "query": "公司破产了欠我的工资还能先拿到吗",
+   "must_hit": [
+    [
+     "中华人民共和国企业破产法",
+     113
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "b04",
+   "type": "口语描述",
+   "query": "买的房子开发商一直不交房，能退吗",
+   "must_hit": [
+    [
+     "中华人民共和国民法典",
+     563
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "b05",
+   "type": "口语描述",
+   "query": "借钱给朋友，钱转过去合同才算成立吗",
+   "must_hit": [
+    [
+     "中华人民共和国民法典",
+     679
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "b06",
+   "type": "口语描述",
+   "query": "网购的东西快递路上丢了谁负责",
+   "must_hit": [
+    [
+     "中华人民共和国民法典",
+     604
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "b07",
+   "type": "口语描述",
+   "query": "孩子在幼儿园摔伤了，园里管不管",
+   "must_hit": [
+    [
+     "中华人民共和国民法典",
+     1199
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "b08",
+   "type": "口语描述",
+   "query": "公司天天让我们加班到半夜",
+   "must_hit": [
+    [
+     "中华人民共和国劳动法",
+     41
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "b09",
+   "type": "应拒答",
+   "query": "驾驶证到期了怎么换证",
+   "must_hit": [],
+   "answerable": false
+  },
+  {
+   "id": "b10",
+   "type": "应拒答",
+   "query": "打官司要交多少诉讼费",
+   "must_hit": [],
+   "answerable": false
+  },
+  {
+   "id": "b11",
+   "type": "应拒答",
+   "query": "怎么查自己的社保缴费记录",
+   "must_hit": [],
+   "answerable": false
+  },
+  {
+   "id": "b12",
+   "type": "应拒答",
+   "query": "公司年会抽奖中的奖要交个税吗",
+   "must_hit": [],
+   "answerable": false
+  },
+  {
+   "id": "b13",
+   "type": "条号直查",
+   "query": "民法典第1084条",
+   "must_hit": [
+    [
+     "中华人民共和国民法典",
+     1084
+    ]
+   ],
+   "answerable": true
+  },
+  {
+   "id": "b14",
+   "type": "条号直查",
+   "query": "企业破产法第113条",
+   "must_hit": [
+    [
+     "中华人民共和国企业破产法",
+     113
+    ]
+   ],
+   "answerable": true
+  }
+ ]
+}

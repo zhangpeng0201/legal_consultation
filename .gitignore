@@ -38,7 +38,11 @@ bge-small-zh-v1.5/
 output/
 *.log
 
-# ⑦ 个人文档：简历、面试复习资料，与代码无关
+# ⑦ 数据中间产物：Dify 导入分片、逐条评测明细（保留最终语料与评测集）
+data/dify_kb/
+data/eval/detail_*.json
+
+# ⑧ 个人文档：简历、面试复习资料，与代码无关
 *.docx
 *.pdf
 法询-面试文档.md

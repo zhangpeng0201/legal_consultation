@@ -33,14 +33,16 @@ from pathlib import Path
 
 from config import BASE_DIR, OUT_DIR, FILE_NAME
 from acc_index import cn_to_int
-from llm import get_search_result, query_judge, generate_answer
+from llm import (get_search_wide, rerank_by_order, query_judge, generate_answer,
+                 ANSWER_K)
+from session import rewrite_queries
 
 DEFAULT_SET = BASE_DIR / 'data' / 'eval' / 'golden_set.json'
-TOP_K = 5                      # 与 llm.get_search_result 内部一致
+TOP_K = ANSWER_K               # 交生成的条数；检索已改为宽召回后由 judge 排序截断
 
 EV_RE = re.compile(r'第([0-9]+|[零一二三四五六七八九十百千]+)条')
 SUP_RE = re.compile(r'^之([零一二三四五六七八九十百千]+)')
-SEC_RE = re.compile(r'\*\*(问题结论|法律依据|简要分析)\*\*[：:]')
+SEC_RE = re.compile(r'\*\*(结论|问题结论|法律依据|简要分析|补充说明)\*\*[：:]')
 BODY_LIMIT = 200               # prompt 写的是「总字数（不含条文原文）不超过 200 字」
 
 
@@ -174,8 +176,11 @@ def run_one(item, with_answer=True):
     }
     t0 = time.time()
 
-    context = get_search_result(item['query'])
-    judge, err = call_with_retry(query_judge, item['query'], context)
+    # 与线上 service.py 同一链路：多查询改写 → 宽召回 → judge 兼排序 → 取前 ANSWER_K
+    qs = rewrite_queries(item['query'], [])
+    ctx_all, _hits = get_search_wide(item['query'], qs)
+    judge, err = call_with_retry(query_judge, item['query'], ctx_all)
+    context = rerank_by_order(ctx_all, (judge or {}).get('order'))   # judge 失败则退回原序
     rec['judge_sec'] = round(time.time() - t0, 2)
 
     if err:
@@ -356,10 +361,13 @@ def run(set_path, out_path, limit=None, ids=None, with_answer=True):
     print(f"        整体判定准确率 {j['accuracy']:.1%}")
     print(f"引用层  evidence 命中 must_hit {c['cite_any']}/{c['pos_n']} ({c['cite_any_rate']:.1%})"
           f"（其中 {c['multi_item_n']} 条是二选一，覆盖全部 {c['cite_full']} 条，仅作诊断）")
-    print(f"生成层  答案引用命中 {g['cite_hit']}/{g['n']} ({g['cite_hit_rate']:.1%})  "
-          f"不含原文均 {g['avg_body_len']} 字 / 整段均 {g['avg_len']} 字")
-    print(f"        篇幅达标（不含条文原文 ≤{g['body_limit']} 字）{g['in_limit']}/{g['n']} "
-          f"({g['in_limit_rate']:.1%})")
+    if g['n']:
+        print(f"生成层  答案引用命中 {g['cite_hit']}/{g['n']} ({g['cite_hit_rate']:.1%})  "
+              f"不含原文均 {g['avg_body_len']} 字 / 整段均 {g['avg_len']} 字")
+        print(f"        篇幅达标（不含条文原文 ≤{g['body_limit']} 字）{g['in_limit']}/{g['n']} "
+              f"({g['in_limit_rate']:.1%})")
+    else:
+        print('生成层  未调用（--no-answer 或无可答正例）')
     for t, b in metrics['by_type'].items():
         print(f"  {t}: n={b['n']} 判定正确 {b['judge_correct']}/{b['n']} ({b['judge_correct_rate']:.0%})")
     if metrics['borderline']:
